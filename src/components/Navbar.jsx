@@ -30,11 +30,17 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#inicio" className="brand" aria-label={`${PROFILE.name} — voltar ao início`}>
+        <a href="#inicio" className="brand" aria-label={`${PROFILE.name}, voltar ao início`}>
           <span className="brand-mark" aria-hidden="true">
-            {PROFILE.initials}
+            <span className="brand-mark-text">{PROFILE.initials}</span>
+            <span className="brand-mark-dot" />
           </span>
-          <span>{PROFILE.name}</span>
+          <span className="brand-wordmark">
+            <span className="brand-name">
+              <strong>Jadson</strong> <span>Cerqueira</span>
+            </span>
+            <span className="brand-tag">Full Stack · IA</span>
+          </span>
         </a>
 
         <nav aria-label="Navegação principal">

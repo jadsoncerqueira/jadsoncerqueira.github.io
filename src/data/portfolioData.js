@@ -8,7 +8,7 @@ export const PROFILE = {
   headline:
     'Sistemas web escaláveis, APIs de alta performance e soluções com Inteligência Artificial prontas para produção.',
   summary:
-    'Combino fundamentos sólidos de Engenharia de Software com produtividade moderna assistida por IA para projetar e entregar aplicações completas — do banco de dados e arquitetura de APIs até interfaces rápidas e deploy com Docker e Nginx.',
+    'Combino fundamentos sólidos de Engenharia de Software com produtividade moderna assistida por IA para projetar e entregar aplicações completas, do banco de dados e arquitetura de APIs até interfaces rápidas e deploy com Docker e Nginx.',
   email: 'jadsoncerqueira97@gmail.com',
   github: 'https://github.com/jadsoncerqueira',
   linkedin: 'https://www.linkedin.com/in/jadsoncerqueira/',
@@ -50,7 +50,7 @@ export const HERO_TABS = [
   },
   {
     id: 'ai',
-    label: 'ai-workflow.json',
+    label: 'ai.json',
     lines: [
       { key: 'pratica', value: '"Engenharia Assistida por IA"' },
       { key: 'integracoes', value: '["LLMs", "APIs de IA", "Agentes Autônomos"]' },
