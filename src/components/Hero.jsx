@@ -1,115 +1,67 @@
-import React, { useState } from 'react';
-import { ArrowRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
-import { HERO_TABS, PROFILE } from '../data/portfolioData';
+import React from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { DOSSIER_ROWS, PROFILE } from '../data/portfolioData';
 
 export default function Hero() {
-  const [activeTabId, setActiveTabId] = useState(HERO_TABS[0].id);
-  const currentTab = HERO_TABS.find((tab) => tab.id === activeTabId) || HERO_TABS[0];
-
   return (
     <section id="inicio" className="hero">
       <div className="container hero-grid">
         <div>
-          <div className="status-pill">
-            <span className="status-dot" aria-hidden="true" />
-            <span>{PROFILE.availability}</span>
-          </div>
+          <p className="hero-kicker">{PROFILE.kicker}</p>
 
-          <h1 className="hero-title">
-            Jadson <span>Cerqueira</span>
-          </h1>
+          <h1 className="hero-title">{PROFILE.name}</h1>
 
-          <p className="hero-role">
-            <span className="hero-role-primary">{PROFILE.role}</span>
-            <span className="hero-role-sub">
-              {PROFILE.specialty} · {PROFILE.education}
-            </span>
-          </p>
-
-          <p className="hero-description">{PROFILE.summary}</p>
+          <p className="hero-headline">{PROFILE.headline}</p>
+          <p className="hero-summary">{PROFILE.summary}</p>
 
           <div className="hero-actions">
             <a href="#projetos" className="btn btn-primary">
-              Explorar Projetos
-              <ArrowRight size={17} />
+              Ver projetos
+              <ArrowRight size={16} />
             </a>
             <a href="#contato" className="btn btn-secondary">
-              Entrar em Contato
+              Entrar em contato
             </a>
           </div>
 
-          <div className="hero-meta-links">
+          <div className="hero-links">
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="hero-social"
+              className="text-link"
             >
-              <Github size={17} />
               <span>GitHub</span>
+              <ArrowUpRight size={15} />
             </a>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="hero-social"
+              className="text-link"
             >
-              <Linkedin size={17} />
               <span>LinkedIn</span>
+              <ArrowUpRight size={15} />
             </a>
-            <a href={`mailto:${PROFILE.email}`} className="hero-social">
-              <Mail size={17} />
+            <a href={`mailto:${PROFILE.email}`} className="text-link">
               <span>{PROFILE.email}</span>
             </a>
-            <span className="hero-social" aria-label="Localização">
-              <MapPin size={16} />
-              <span>{PROFILE.location}</span>
-            </span>
           </div>
         </div>
 
-        <aside className="spec-card" aria-label="Resumo técnico e arquitetural">
-          <div className="spec-card-header">
-            <div className="spec-dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-
-            <div className="spec-tabs" role="tablist" aria-label="Visões técnicas">
-              {HERO_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab.id === activeTabId}
-                  className={`spec-tab${tab.id === activeTabId ? ' active' : ''}`}
-                  onClick={() => setActiveTabId(tab.id)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+        <aside className="dossier" aria-label="Resumo técnico profissional">
+          <div className="dossier-head">
+            <span className="dossier-title">Perfil Técnico</span>
+            <span className="dossier-loc">{PROFILE.location}</span>
           </div>
-
-          <div className="spec-body" role="tabpanel">
-            {currentTab.lines.map((line, index) => (
-              <div className="spec-line" key={line.key}>
-                <span className="spec-lineno">{String(index + 1).padStart(2, '0')}</span>
-                <span className="spec-key">{line.key}:</span>
-                <span className="spec-val">{line.value}</span>
-              </div>
+          <ul className="dossier-list">
+            {DOSSIER_ROWS.map((row) => (
+              <li className="dossier-row" key={row.label}>
+                <span className="dossier-key">{row.label}</span>
+                <span className="dossier-val">{row.value}</span>
+              </li>
             ))}
-          </div>
-
-          <div className="spec-metrics">
-            {currentTab.metrics.map((metric) => (
-              <div className="spec-metric" key={metric.label}>
-                <div className="spec-metric-value">{metric.value}</div>
-                <div className="spec-metric-label">{metric.label}</div>
-              </div>
-            ))}
-          </div>
+          </ul>
         </aside>
       </div>
     </section>

@@ -8,14 +8,9 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            {PROFILE.initials}
-          </span>
-          <span className="footer-copy">
-            © {year} {PROFILE.name}. Todos os direitos reservados.
-          </span>
-        </div>
+        <span className="footer-copy">
+          © {year} {PROFILE.name}
+        </span>
 
         <div className="footer-links">
           <a href={PROFILE.github} target="_blank" rel="noreferrer">
@@ -25,7 +20,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <a href={`mailto:${PROFILE.email}`}>E-mail</a>
-          <a href="#inicio" className="btn-ghost" aria-label="Voltar ao topo">
+          <a href="#inicio" className="icon-btn" aria-label="Voltar ao topo" title="Voltar ao topo">
             <ArrowUp size={15} />
           </a>
         </div>
