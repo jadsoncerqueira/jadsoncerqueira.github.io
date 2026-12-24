@@ -868,7 +868,7 @@ export default function DeployButton3D({ theme = 'dark' }) {
   };
 
   const handleKeyDownKeyboard = (e) => {
-    if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+    if (e.key === 'Enter' && !e.repeat) {
       e.preventDefault();
       if (ejectedRef.current) return;
       setPressed(true);
@@ -881,18 +881,59 @@ export default function DeployButton3D({ theme = 'dark' }) {
   };
 
   const handleKeyUpKeyboard = (e) => {
-    if (e.key === ' ' || e.key === 'Enter') {
+    if (e.key === 'Enter') {
       e.preventDefault();
       handleKeyPressUp();
     }
   };
+
+  // Allow pressing/holding the real Enter key on the keyboard directly while viewing the Hero
+  useEffect(() => {
+    const isOtherInteractiveTarget = (target) => {
+      if (!target || target === document.body || target === document.documentElement) return false;
+      if (target.classList?.contains('enter-keycap-3d')) return false;
+      return Boolean(target.closest?.('a, button, input, textarea, select, [role="tab"]'));
+    };
+
+    const onWindowKeyDown = (e) => {
+      if (e.key !== 'Enter' || e.repeat || isOtherInteractiveTarget(e.target)) return;
+      if (e.target?.classList?.contains('enter-keycap-3d')) return;
+      e.preventDefault();
+      if (ejectedRef.current) return;
+      setPressed(true);
+      isHoldingRef.current = true;
+      const now = performance.now();
+      holdStartRef.current = now;
+      lastHoldTickRef.current = now;
+      advanceCharge(20, 2);
+    };
+
+    const onWindowKeyUp = (e) => {
+      if (e.key !== 'Enter') return;
+      if (e.target?.classList?.contains('enter-keycap-3d')) return;
+      if (!isHoldingRef.current) return;
+      e.preventDefault();
+      setPressed(false);
+      isHoldingRef.current = false;
+      if (soundOnRef.current && !ejectedRef.current) {
+        playMechanicalUp(audioCtxRef);
+      }
+    };
+
+    window.addEventListener('keydown', onWindowKeyDown);
+    window.addEventListener('keyup', onWindowKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onWindowKeyDown);
+      window.removeEventListener('keyup', onWindowKeyUp);
+    };
+  }, [advanceCharge]);
 
   return (
     <div className={`deploy-lab${shaking ? ' shaking' : ''}${isOverheated ? ' overheated' : ''}`}>
       <div className="deploy-topbar">
         <span className="deploy-hint">
           <Zap size={13} aria-hidden="true" />
-          Clique, segure ou aperte Espaço
+          Clique, segure ou aperte Enter
         </span>
 
         <div className="deploy-topbar-right">
