@@ -60,7 +60,7 @@ export default function App() {
       </a>
       <Navbar activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
       <main id="conteudo-principal">
-        <Hero />
+        <Hero theme={theme} />
         <About />
         <Projects />
         <TechStack />
