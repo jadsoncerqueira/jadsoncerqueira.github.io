@@ -1,10 +1,29 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Lock } from 'lucide-react';
+import {
+  Database,
+  ExternalLink,
+  Film,
+  Flame,
+  Github,
+  Globe,
+  Lock,
+  QrCode,
+  ShieldCheck,
+} from 'lucide-react';
 import {
   PRIVATE_SYSTEMS,
   PROJECT_CATEGORIES,
   PROJECTS,
 } from '../data/portfolioData';
+
+const PREVIEW_ICONS = {
+  database: Database,
+  web: Globe,
+  qrcode: QrCode,
+  catalog: Film,
+  canvas: Flame,
+  cipher: Lock,
+};
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
@@ -14,30 +33,26 @@ export default function Projects() {
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === selectedCategory);
 
-  const featuredProjects = filteredProjects.filter((project) => project.featured);
-  const regularProjects = filteredProjects.filter((project) => !project.featured);
-
   return (
     <section id="projetos" className="section">
       <div className="container">
-        <div className="projects-head">
-          <div>
-            <span className="section-label">02 / Projetos</span>
-            <h2 className="section-title">Trabalhos públicos selecionados</h2>
-            <p className="section-lead">
-              Repositórios com participação direta, documentação atualizada e foco em desempenho,
-              estrutura e clareza técnica.
+        <div className="projects-top">
+          <div className="section-header">
+            <span className="eyebrow">Portfólio Selecionado</span>
+            <h2 className="section-title">Projetos públicos em destaque</h2>
+            <p className="section-subtitle">
+              Aplicações com código aberto, documentação atualizada e foco em performance,
+              arquitetura limpa e experiência do usuário.
             </p>
           </div>
 
-          <div className="filter-tabs" role="tablist" aria-label="Filtrar projetos por categoria">
+          <div className="filter-bar" role="group" aria-label="Filtrar projetos por categoria">
             {PROJECT_CATEGORIES.map((category) => (
               <button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === category}
-                className={`filter-tab${selectedCategory === category ? ' active' : ''}`}
+                className={`filter-btn${selectedCategory === category ? ' active' : ''}`}
+                aria-pressed={selectedCategory === category}
                 onClick={() => setSelectedCategory(category)}
               >
                 {category}
@@ -46,119 +61,99 @@ export default function Projects() {
           </div>
         </div>
 
-        {featuredProjects.length > 0 && (
-          <div className="featured-stack">
-            {featuredProjects.map((project) => (
-              <article className="featured-card" key={project.id}>
-                <div>
-                  <div className="project-meta">
-                    <span className="project-num">{project.number}</span>
-                    <span className="project-cat">{project.category}</span>
-                    <span className="project-status">· {project.status}</span>
+        <div className="projects-grid">
+          {filteredProjects.map((project) => {
+            const PreviewIcon = PREVIEW_ICONS[project.previewType] || Globe;
+
+            return (
+              <article className="project-card" key={project.id}>
+                <div className="project-visual">
+                  <div className="project-visual-top">
+                    <div className="project-visual-icon" aria-hidden="true">
+                      <PreviewIcon size={20} />
+                    </div>
+                    <span className="pill-tag">{project.badge}</span>
+                  </div>
+
+                  <div className="project-visual-meta">
+                    {project.previewMeta.map((meta) => (
+                      <span className="visual-pill" key={meta}>
+                        {meta}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="project-content">
+                  <div className="project-meta-row">
+                    <span className="project-category">{project.category}</span>
+                    <span className="project-deploy">{project.deployLabel}</span>
                   </div>
 
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-subtitle">{project.subtitle}</p>
-                  <p className="project-desc">{project.description}</p>
+                  <p className="project-description">{project.description}</p>
 
-                  <div className="project-tech-line">{project.stack.join(' · ')}</div>
+                  <div className="project-stack">
+                    {project.stack.map((tech) => (
+                      <span className="stack-badge" key={tech}>
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
 
                   <div className="project-actions">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-link"
+                    >
+                      <Github size={16} />
+                      <span>Código no GitHub</span>
+                    </a>
+
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="action-link"
+                        className="project-link project-link-primary"
                       >
-                        <span>Acessar aplicação</span>
-                        <ArrowUpRight size={15} />
+                        <ExternalLink size={16} />
+                        <span>Acessar Demo</span>
                       </a>
                     )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`action-link${project.demoUrl ? ' action-link-muted' : ''}`}
-                    >
-                      <span>Repositório no GitHub</span>
-                      <ArrowUpRight size={15} />
-                    </a>
                   </div>
                 </div>
-
-                <div className="featured-specs" aria-label={`Destaques técnicos de ${project.title}`}>
-                  {project.specs.map((spec) => (
-                    <div className="spec-item" key={spec.label}>
-                      <div className="spec-item-label">{spec.label}</div>
-                      <div className="spec-item-value">{spec.value}</div>
-                    </div>
-                  ))}
-                </div>
               </article>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
 
-        {regularProjects.length > 0 && (
-          <div className="projects-grid">
-            {regularProjects.map((project) => (
-              <article className="project-card" key={project.id}>
-                <div className="project-meta">
-                  <span className="project-num">{project.number}</span>
-                  <span className="project-cat">{project.category}</span>
-                  <span className="project-status">· {project.status}</span>
-                </div>
-
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-subtitle">{project.subtitle}</p>
-                <p className="project-desc">{project.description}</p>
-
-                <div className="project-tech-line">{project.stack.join(' · ')}</div>
-
-                <div className="project-actions">
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="action-link"
-                    >
-                      <span>Demo</span>
-                      <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`action-link${project.demoUrl ? ' action-link-muted' : ''}`}
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-
-        <div className="private-note">
-          <div className="private-note-body">
-            <div className="private-note-title">
-              <Lock size={16} aria-hidden="true" />
-              <span>Projetos privados em operação</span>
+        <div className="private-banner">
+          <div className="private-banner-content">
+            <div className="private-banner-title">
+              <ShieldCheck size={20} aria-hidden="true" />
+              <span>Sistemas privados em produção</span>
             </div>
             <p>
-              Além dos repositórios públicos, mantenho sistemas privados voltados a ambientes
-              corporativos e de saúde suplementar. Estudos de arquitetura podem ser apresentados em
-              entrevistas ou conversas técnicas.
+              Além dos repositórios públicos acima, mantenho sistemas corporativos privados em
+              operação nas áreas de saúde suplementar, finanças médicas e indústria. Estudos de
+              arquitetura e decisões técnicas podem ser apresentados em entrevistas ou reuniões de
+              parceria.
             </p>
-            <div className="private-domains">{PRIVATE_SYSTEMS.join(' · ')}</div>
+            <div className="private-pills">
+              {PRIVATE_SYSTEMS.map((item) => (
+                <span className="mini-chip" key={item}>
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
 
           <a href="#contato" className="btn btn-secondary">
-            Conversar sobre arquitetura
+            Solicitar apresentação técnica
           </a>
         </div>
       </div>

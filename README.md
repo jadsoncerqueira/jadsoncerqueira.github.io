@@ -4,7 +4,7 @@ Site de portfólio pessoal publicado em [jadsoncerqueira.github.io](https://jads
 
 ## Destaques
 
-- Design editorial minimalista, sem neon e responsivo (sem foto pessoal, substituída por dossiê técnico).
+- Design profissional, minimalista e responsivo (sem foto pessoal, substituída por painel técnico interativo).
 - Alternância entre tema escuro e tema claro com persistência em `localStorage`.
 - Filtro de projetos por categoria (`Todos`, `Full Stack`, `Frontend`, `Algoritmos`).
 - Cópia rápida de e-mail com um clique e links diretos para GitHub e LinkedIn.
